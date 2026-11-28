@@ -1,5 +1,5 @@
 // Offline cache for NM Invoice. Bump VERSION whenever you change index.html.
-const VERSION = "nm-invoice-v1";
+const VERSION = "nm-invoice-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
