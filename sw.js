@@ -1,5 +1,5 @@
 // Offline cache for NM Invoice. Bump VERSION whenever you change index.html.
-const VERSION = "nm-invoice-v2";
+const VERSION = "nm-invoice-v4";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,8 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request).then(r => {
+    // "no-cache" makes the browser check GitHub for a newer file every time, so uploads show up at once
+    fetch(e.request, { cache: "no-cache" }).then(r => {
       const copy = r.clone();
       caches.open(VERSION).then(c => c.put(e.request, copy));
       return r;
